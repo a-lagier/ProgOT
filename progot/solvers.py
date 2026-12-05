@@ -229,8 +229,8 @@ def transport(b, Y, h, g_list, eps_list, alpha_list, x):
         eps_k = eps_list[k]
         alpha_k = alpha_list[k]
 
-        p = b.view(-1, 1) * torch.exp((g_k.unsqueeze(-1) - h(Y, y)) / eps_k)
-        p = p / p.sum(0, keepdim=True)
+        # p_j ∝ b_j exp((g_j - h(y - y_j)) / eps), computed in the log domain so it stays finite for small eps
+        p = torch.softmax(torch.log(b).view(-1, 1) + (g_k.unsqueeze(-1) - h(Y, y)) / eps_k, dim=0)
 
         delta = h.grad(Y, y, first=False)
         t = (p.unsqueeze(-1) * delta).sum(0)

@@ -3,3 +3,6 @@ datasets/*
 benchmarks/
 results/*
 TODO.md
+__pycache__/
+*.pyc
+.DS_Store
